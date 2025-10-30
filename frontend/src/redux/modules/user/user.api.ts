@@ -1,0 +1,15 @@
+import { baseApi } from "@/redux/baseApi";
+
+const userApi = baseApi.injectEndpoints({
+  endpoints: (builder) => ({
+    SignUp: builder.mutation({
+      query: (data) => ({
+        method: "POST",
+        url: "/user/create-user",
+        data: data,
+      }),
+    }),
+  }),
+});
+
+export const { useSignUpMutation } = userApi;
